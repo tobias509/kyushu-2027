@@ -1128,7 +1128,7 @@ function renderInfo(){
    <p class="small">勾選和新增的內容只存在這台裝置。</p>
   </section>
   <section class="box" id="i-data"><h3>行程資料</h3>
-   <p class="small">在「週曆」拖曳、調整、新增的行程只存在這台裝置。要搬到別台手機，先匯出 JSON 再匯入。</p>
+   <p class="small">在「週曆」拖曳、調整、新增的行程只存在這台裝置。要搬到別台手機，先匯出 JSON 再匯入。iPhone 的 Safari 可能清掉久沒開的網站資料，調整完請匯出 JSON 留一份，並把網站加到主畫面。</p>
    <div class="acts"><button type="button" class="nav" data-dat="ics">${IC.plan}匯出到行事曆（ICS）</button><button type="button" class="nav" style="background:var(--head);color:var(--ink)" data-dat="json">匯出 JSON</button><button type="button" class="nav" style="background:var(--head);color:var(--ink)" data-dat="import">匯入 JSON</button><button type="button" class="nav" style="background:var(--head);color:var(--t-eat)" data-dat="reset">還原原始行程</button></div>
   </section>`;
 }
@@ -1562,7 +1562,7 @@ function bindData(){
  });
  $("impf").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;const rd=new FileReader();
-  rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!j.edits||!j.edits.ov||!Array.isArray(j.edits.add))throw 0;commitE(()=>{E=j.edits});if(Array.isArray(j.pack)){PK=j.pack;savePK()}toast("已匯入")}catch(_){toast("匯入失敗：檔案格式不對")}e.target.value=""};
+  rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!j.edits||!j.edits.ov||!Array.isArray(j.edits.add)||(j.pack!=null&&!(Array.isArray(j.pack)&&j.pack.every(c=>c&&Array.isArray(c.items)))))throw 0;commitE(()=>{E=j.edits});if(Array.isArray(j.pack)){PK=j.pack;savePK()}toast("已匯入")}catch(_){toast("匯入失敗：檔案格式不對")}e.target.value=""};
   rd.readAsText(f);
  });
 }
